@@ -11,6 +11,7 @@ import { cnpjValido, cpfValido, formatarDocumento } from "./documentos";
 import { validarEmpresa } from "./empresa";
 import { calcularFaturamento } from "./faturamento";
 import { calcularLimite, nivelDoLimite, vaiUltrapassar } from "./limite";
+import { regraDaVendaSemNota } from "./venda";
 
 describe("dinheiro", () => {
   it.each([
@@ -162,5 +163,13 @@ describe("dados de exemplo", () => {
     const cedo = criarMovimentoExemplo("2027-01-19");
     expect(cedo.emitidas.every((n) => n.data <= "2027-01-19")).toBe(true);
     expect(cedo.emitidas.at(-1)?.data).toBe("2027-01-18");
+  });
+});
+
+describe("venda sem nota", () => {
+  it("muda a regra em 1º de janeiro de 2027, pela data da venda", () => {
+    expect(regraDaVendaSemNota("2026-12-31")).toContain("dispensada");
+    expect(regraDaVendaSemNota("2027-01-01")).toContain("DASN-Simei");
+    expect(regraDaVendaSemNota("2027-01-01")).not.toContain("dispensada");
   });
 });

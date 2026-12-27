@@ -16,7 +16,11 @@ import { focarPrimeiroErro } from "@/lib/formulario";
 import { anoDe, hoje } from "@/lib/regras/datas";
 import { formatarValor, lerReais } from "@/lib/regras/dinheiro";
 import { DESCRICAO_MAXIMA } from "@/lib/regras/nota";
-import { validarVenda, type ErrosVenda } from "@/lib/regras/venda";
+import {
+  regraDaVendaSemNota,
+  validarVenda,
+  type ErrosVenda,
+} from "@/lib/regras/venda";
 
 /** Sem venda, registra uma nova. Com venda, altera. */
 export function FormularioVenda({
@@ -127,8 +131,8 @@ export function FormularioVenda({
         />
       )}
       <p className="text-secundario">
-        Registre só o que não teve nota, para não contar duas vezes. Se o
-        cliente tem CNPJ, em geral a nota é obrigatória.
+        Registre só o que não teve nota, para não contar duas vezes.{" "}
+        {regraDaVendaSemNota(data || hoje())}
       </p>
       {situacao === "erro" && (
         <MensagemErro>

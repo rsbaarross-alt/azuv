@@ -104,6 +104,10 @@ export function ListaDeclaracoes({
         ou feriado. Confira os valores antes de declarar no Portal do Simples
         Nacional.
       </p>
+      <p className="text-secundario">
+        Para vendas a partir de 1º/1/2027, ela também pode servir como documento
+        fiscal do que você vendeu sem nota para pessoa física.
+      </p>
     </>
   );
 }

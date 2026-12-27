@@ -12,6 +12,7 @@ import { listarVendas } from "@/lib/dados";
 import { anoDe, formatarData, hoje } from "@/lib/regras/datas";
 import { formatarReais } from "@/lib/regras/dinheiro";
 import { calcularFaturamento } from "@/lib/regras/faturamento";
+import { regraDaVendaSemNota } from "@/lib/regras/venda";
 import { useDados } from "@/lib/usar-dados";
 
 export function ListaVendas() {
@@ -80,6 +81,7 @@ export function ListaVendas() {
           </li>
         ))}
       </ul>
+      <p className="text-secundario">{regraDaVendaSemNota(hoje())}</p>
     </>
   );
 }
