@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Cores da marca Azuv. Use sempre estes nomes nas telas, nunca o código da cor. */
+@theme {
+  --color-*: initial;
+  --color-fundo: #f6f9ff;
+  --color-painel: #ffffff;
+  --color-texto: #101f3d;
+  --color-secundario: #55637d;
+  --color-marca: #1247e0;
+  --color-marca-escuro: #0e39b5;
+  --color-certo: #0a8bf0;
+  --color-certo-claro: #8fd8ff;
+  --color-suave: #dcebff;
+  --color-borda: #dae2f0;
+  --color-atencao: #8a5200;
+  --color-atencao-fundo: #fff1d6;
+  --color-erro: #a32a1e;
+  --color-erro-fundo: #fce6e3;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-titulo: var(--font-bricolage), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-fundo text-texto font-sans text-base;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo font-semibold text-balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-certo);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
