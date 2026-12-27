@@ -9,6 +9,7 @@ import {
   type Configuracao,
   type Empresa,
 } from "@/lib/dados";
+import { focarPrimeiroErro } from "@/lib/formulario";
 import { anoDe, dataValida, hoje } from "@/lib/regras/datas";
 import { formatarReais, lerReais } from "@/lib/regras/dinheiro";
 import { formatarDocumento } from "@/lib/regras/documentos";
@@ -111,12 +112,7 @@ export function FormularioEmpresa({ inicial }: { inicial: Configuracao }) {
     });
     if (Object.keys(novosErros).length > 0 || lidos.length < valores.length) {
       setSituacao("revisar");
-      // Espera os erros aparecerem para levar a pessoa ao primeiro deles.
-      requestAnimationFrame(() =>
-        formulario.current
-          ?.querySelector<HTMLInputElement>("[aria-invalid=true]")
-          ?.focus(),
-      );
+      focarPrimeiroErro(formulario.current);
       return;
     }
 

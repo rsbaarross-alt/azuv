@@ -83,3 +83,15 @@ export const IconeVoltar = (p: IconeProps) => (
     <path d="M15 5l-7 7 7 7" />
   </Icone>
 );
+export const IconeClientes = (p: IconeProps) => (
+  <Icone {...p}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M15.5 4.8a3.5 3.5 0 0 1 0 6.4M17.5 14.5c2.200.9 3.500 2.900 3.500 5.500" />
+  </Icone>
+);
+export const IconeBusca = (p: IconeProps) => (
+  <Icone {...p}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16l4.500 4.500" />
+  </Icone>
+);

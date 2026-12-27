@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LinkBotao } from "@/components/ui/botao";
 import { EstadoVazio } from "@/components/ui/estados";
 import { Logo } from "@/components/ui/logo";
 
@@ -12,12 +12,7 @@ export default function NaoEncontrada() {
       <EstadoVazio
         titulo="Página não encontrada"
         acao={
-          <Link
-            href="/inicio"
-            className="inline-flex min-h-12 items-center rounded-xl bg-marca px-5 font-semibold text-painel hover:bg-marca-escuro"
-          >
-            Ir para o início
-          </Link>
+          <LinkBotao href="/inicio">Ir para o início</LinkBotao>
         }
       >
         O endereço pode estar errado ou a página mudou de lugar.
