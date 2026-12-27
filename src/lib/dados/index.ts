@@ -30,6 +30,8 @@ export {
   obterObrigacoes,
 } from "./obrigacoes";
 export type { Obrigacoes } from "./obrigacoes";
+export { obterResumo } from "./resumo";
+export type { Resumo } from "./resumo";
 export { entrarNaDemonstracao, obterSessao, sair } from "./sessao";
 export type { Sessao } from "./sessao";
 export {

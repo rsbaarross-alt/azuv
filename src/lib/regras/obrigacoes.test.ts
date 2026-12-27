@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { criarDasPagosExemplo, valoresPorAno } from "../dados/exemplos";
 import { formatarMes } from "./datas";
 import { pascoa, proximoDiaUtil } from "./dias-uteis";
-import { listarDas, listarDeclaracoes, vencimentoDoDas } from "./obrigacoes";
+import {
+  listarDas,
+  listarDeclaracoes,
+  resumirDas,
+  vencimentoDoDas,
+} from "./obrigacoes";
 
 describe("dias com expediente bancário", () => {
   it("calcula a Páscoa", () => {
@@ -60,6 +65,12 @@ describe("DAS", () => {
       listar(hoje, []).find((d) => d.competencia === "2026-11")?.situacao;
     expect(novembro("2026-12-21")).toBe("a-vencer");
     expect(novembro("2026-12-22")).toBe("atrasado");
+  });
+  it("resume o próximo e os atrasados", () => {
+    const resumo = resumirDas(listar("2027-01-05"));
+    expect(resumo.proximo?.competencia).toBe("2026-12");
+    expect(resumo.atrasados).toBe(1);
+    expect(resumirDas([])).toEqual({ proximo: null, atrasados: 0 });
   });
   it("não inventa valor nem cobra anos que o Azuv não acompanha", () => {
     const antiga = listarDas("2015-05-01", valoresPorAno, [], "2028-01-10");

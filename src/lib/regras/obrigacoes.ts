@@ -69,6 +69,14 @@ export function listarDas(
   return lista;
 }
 
+/** Próximo a vencer e quantos já estão atrasados. Recebe a lista em ordem. */
+export function resumirDas(das: Das[]) {
+  return {
+    proximo: das.find((item) => item.situacao === "a-vencer") ?? null,
+    atrasados: das.filter((item) => item.situacao === "atrasado").length,
+  };
+}
+
 export type Declaracao = {
   /** Ano do faturamento declarado. */
   ano: number;

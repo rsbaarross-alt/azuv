@@ -1,8 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useState } from "react";
-import { EtiquetaSituacao } from "@/components/notas/etiqueta-situacao";
+import {
+  CartoesNotas,
+  type NotaDaLista,
+} from "@/components/notas/cartoes-notas";
 import { useAcompanhamento } from "@/components/notas/usar-acompanhamento";
 import { Botao, LinkBotao } from "@/components/ui/botao";
 import { Campo } from "@/components/ui/campo";
@@ -12,12 +14,7 @@ import {
   EstadoVazio,
 } from "@/components/ui/estados";
 import { IconeBusca, IconeNotas } from "@/components/ui/icones";
-import {
-  listarNotasEmitidas,
-  listarNotasRecebidas,
-  type ParteDaNota,
-  type SituacaoNota,
-} from "@/lib/dados";
+import { listarNotasEmitidas, listarNotasRecebidas } from "@/lib/dados";
 import { combina } from "@/lib/regras/busca";
 import { formatarData } from "@/lib/regras/datas";
 import { formatarReais } from "@/lib/regras/dinheiro";
@@ -25,18 +22,7 @@ import { useDados } from "@/lib/usar-dados";
 
 type Aba = "emitidas" | "recebidas";
 
-type Item = {
-  id: string;
-  href: string;
-  numero: number | null;
-  data: string;
-  parte: ParteDaNota;
-  descricao: string;
-  valorCentavos: number;
-  situacao: SituacaoNota;
-};
-
-async function buscarItens(aba: Aba): Promise<Item[]> {
+async function buscarItens(aba: Aba): Promise<NotaDaLista[]> {
   if (aba === "recebidas") {
     return (await listarNotasRecebidas()).map((nota) => ({
       ...nota,
@@ -134,41 +120,7 @@ export function ListaNotas({ aba }: { aba: Aba }) {
           Confira o que você digitou ou busque por outro dado.
         </EstadoVazio>
       ) : (
-        <ul className="divide-y divide-borda overflow-hidden rounded-2xl border border-borda bg-painel">
-          {encontradas.map((nota) => (
-            <li key={nota.id}>
-              <Link
-                href={nota.href}
-                className="flex flex-col gap-2 p-4 -outline-offset-3 hover:bg-suave"
-              >
-                <span className="flex items-start justify-between gap-4">
-                  <span className="min-w-0 font-semibold break-words">
-                    {nota.parte.nome}
-                  </span>
-                  <span
-                    className={`shrink-0 font-titulo text-lg font-semibold ${
-                      nota.situacao === "cancelada"
-                        ? "text-secundario line-through"
-                        : ""
-                    }`}
-                  >
-                    {formatarReais(nota.valorCentavos)}
-                  </span>
-                </span>
-                <span className="line-clamp-2 text-secundario">
-                  {nota.descricao}
-                </span>
-                <span className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-secundario">
-                    {nota.numero !== null && `Nota ${nota.numero}, `}
-                    {formatarData(nota.data)}
-                  </span>
-                  <EtiquetaSituacao situacao={nota.situacao} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <CartoesNotas notas={encontradas} />
       )}
     </>
   );
