@@ -68,3 +68,18 @@ export const IconeSair = (p: IconeProps) => (
     <path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />
   </Icone>
 );
+export const IconeEmpresa = (p: IconeProps) => (
+  <Icone {...p}>
+    <path d="M4 10l1.5-6h13L20 10M4 10h16M5 10v10h14V10M10 20v-5h4v5" />
+  </Icone>
+);
+export const IconeAvancar = (p: IconeProps) => (
+  <Icone {...p}>
+    <path d="M9 5l7 7-7 7" />
+  </Icone>
+);
+export const IconeVoltar = (p: IconeProps) => (
+  <Icone {...p}>
+    <path d="M15 5l-7 7 7 7" />
+  </Icone>
+);
