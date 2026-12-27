@@ -15,7 +15,7 @@ const FERIADOS_FIXOS = [
   "12-25",
 ];
 
-export function somarDias(data: string, dias: number): string {
+function somarDias(data: string, dias: number): string {
   const d = new Date(`${data}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + dias);
   return d.toISOString().slice(0, 10);
@@ -42,7 +42,7 @@ export function pascoa(ano: number): string {
   return `${ano}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
 }
 
-export function temExpedienteBancario(data: string): boolean {
+function temExpedienteBancario(data: string): boolean {
   const diaDaSemana = new Date(`${data}T00:00:00Z`).getUTCDay();
   if (diaDaSemana === 0 || diaDaSemana === 6) return false;
   if (FERIADOS_FIXOS.includes(data.slice(5))) return false;

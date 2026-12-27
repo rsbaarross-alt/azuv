@@ -67,10 +67,9 @@ export function MenuCelular() {
 export function MenuComputador() {
   const ativo = useAtivo();
   return (
-    <div className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-8 border-r border-borda bg-painel px-4 py-7 lg:flex">
+    <header className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-8 border-r border-borda bg-painel px-4 py-7 lg:flex">
       <Link
         href="/inicio"
-        aria-label="Azuv, ir para o início"
         className="flex min-h-11 items-center self-start px-3"
       >
         <Logo />
@@ -99,6 +98,6 @@ export function MenuComputador() {
           })}
         </ul>
       </nav>
-    </div>
+    </header>
   );
 }

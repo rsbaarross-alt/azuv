@@ -238,12 +238,12 @@ function Linha({
   children: ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-3 py-4">
-      <div className="min-w-0 flex-1">
-        <dt className="text-secundario">{nome}</dt>
-        <dd className="font-semibold break-words">{children}</dd>
-      </div>
-      <dd>
+    <div className="grid grid-cols-[1fr_auto] gap-x-3 py-4">
+      <dt className="text-secundario">{nome}</dt>
+      <dd className="col-start-1 min-w-0 font-semibold break-words">
+        {children}
+      </dd>
+      <dd className="col-start-2 row-span-2 row-start-1">
         <button
           type="button"
           onClick={aoMudar}

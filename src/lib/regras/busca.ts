@@ -1,7 +1,7 @@
 import { limparDocumento } from "./documentos";
 
 /** Tira acentos, espaços repetidos e diferença entre maiúsculas e minúsculas. */
-export function normalizar(texto: string): string {
+function normalizar(texto: string): string {
   return texto
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")

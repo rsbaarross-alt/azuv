@@ -10,7 +10,7 @@ import { proximoDiaUtil } from "./dias-uteis";
    Fonte: Perguntas e Respostas do MEI, Receita Federal. */
 
 /** Competência é o mês a que o DAS se refere: "AAAA-MM". */
-export function proximaCompetencia(competencia: string): string {
+function proximaCompetencia(competencia: string): string {
   const [ano, mes] = competencia.split("-").map(Number);
   return mes === 12
     ? `${ano + 1}-01`

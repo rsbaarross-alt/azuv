@@ -10,6 +10,7 @@ export default function NaoEncontrada() {
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-10">
       <Logo />
       <EstadoVazio
+        nivel="h1"
         titulo="Página não encontrada"
         acao={
           <LinkBotao href="/inicio">Ir para o início</LinkBotao>

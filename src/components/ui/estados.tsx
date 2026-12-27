@@ -6,6 +6,8 @@ import { IconeAlerta, IconeCerto, IconeInfo } from "./icones";
 
 type EstadoProps = {
   titulo: string;
+  /** Use "h1" quando a tela não tiver outro título. */
+  nivel?: "h1" | "h2";
   children?: ReactNode;
   /** Botão ou link com o próximo passo. */
   acao?: ReactNode;
@@ -15,6 +17,7 @@ function Quadro({
   icone,
   cor,
   titulo,
+  nivel: Titulo = "h2",
   children,
   acao,
   role,
@@ -29,7 +32,7 @@ function Quadro({
       >
         {icone}
       </span>
-      <h2 className="text-xl">{titulo}</h2>
+      <Titulo className="text-xl">{titulo}</Titulo>
       {children && (
         <div className="mt-2 max-w-sm text-secundario">{children}</div>
       )}

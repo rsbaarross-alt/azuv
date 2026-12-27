@@ -37,8 +37,8 @@ function atributos(id: string, { ajuda, erro }: Omit<Textos, "rotulo">) {
     id,
     "aria-invalid": erro ? true : undefined,
     "aria-describedby": descricao || undefined,
-    className: `min-h-12 w-full min-w-0 appearance-none rounded-xl border bg-painel px-4 text-base ${
-      erro ? "border-erro" : "border-secundario/60"
+    className: `min-h-12 w-full min-w-0 appearance-none rounded-xl border bg-painel px-4 text-base placeholder:text-secundario ${
+      erro ? "border-erro" : "border-secundario/80"
     }`,
   };
 }

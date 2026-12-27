@@ -25,3 +25,7 @@ Depois, abra http://localhost:3000.
 ## Segurança
 
 Nunca coloque chaves, senhas ou certificado digital no código. Use variáveis de ambiente (arquivos `.env*` não vão para o GitHub).
+
+## Publicar na Vercel
+
+O projeto não precisa de configuração nem de variáveis de ambiente nesta versão. Na Vercel, importe este repositório e clique em Deploy. Depois disso, cada envio para o ramo `main` publica uma nova versão.

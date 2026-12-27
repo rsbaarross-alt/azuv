@@ -79,7 +79,8 @@ export function ListaDeclaracoes({
 
   return (
     <>
-      <ul className="flex flex-col gap-3">
+      <h2 className="text-xl">Declarações por ano</h2>
+      <ul className="-mt-3 flex flex-col gap-3">
         {declaracoes.map((item) => (
           <Cartao
             key={item.ano}
