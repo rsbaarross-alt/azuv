@@ -4,14 +4,22 @@ import { FormularioCliente } from "../formulario-cliente";
 
 export const metadata: Metadata = { title: "Novo cliente" };
 
-export default function Pagina() {
+export default async function Pagina({
+  searchParams,
+}: PageProps<"/mais/clientes/novo">) {
+  // Quem veio da emissão volta para ela com o cliente já escolhido.
+  const naEmissao = (await searchParams).voltar === "emitir";
   return (
     <div className="flex flex-col gap-6">
       <CabecalhoPagina
         titulo="Novo cliente"
-        voltar={{ href: "/mais/clientes", nome: "Clientes" }}
+        voltar={
+          naEmissao
+            ? { href: "/emitir", nome: "Emitir nota" }
+            : { href: "/mais/clientes", nome: "Clientes" }
+        }
       />
-      <FormularioCliente />
+      <FormularioCliente voltarParaEmissao={naEmissao} />
     </div>
   );
 }

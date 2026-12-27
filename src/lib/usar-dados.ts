@@ -34,5 +34,11 @@ export function useDados<T>(buscar: () => Promise<T>) {
     setTentativa((n) => n + 1);
   }, []);
 
-  return { ...resultado, tentarDeNovo };
+  /** Troca os dados na tela sem passar por "carregando". */
+  const trocar = useCallback(
+    (dados: T) => setResultado({ estado: "pronto", dados }),
+    [],
+  );
+
+  return { ...resultado, tentarDeNovo, trocar };
 }

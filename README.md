@@ -18,6 +18,7 @@ Depois, abra http://localhost:3000.
 
 - `src/app`: telas
 - `src/components`: peças visuais (botões, menus, estados)
+- `src/servidor`: emissão e e-mail, que rodam só no servidor. Hoje são simulados
 - `src/lib/regras`: contas e validações (dinheiro, CPF, CNPJ, limite), com testes em `npm test`
 - `src/lib/dados`: acesso aos dados. As telas só usam `@/lib/dados`, com funções assíncronas. Hoje os dados ficam no navegador; no futuro, no Supabase.
 

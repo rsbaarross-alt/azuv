@@ -21,7 +21,7 @@ export function ProvedorAvisos({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!aviso) return;
-    const relogio = setTimeout(() => setAviso(null), 6000);
+    const relogio = setTimeout(() => setAviso(null), 5000);
     return () => clearTimeout(relogio);
   }, [aviso]);
 
@@ -30,7 +30,7 @@ export function ProvedorAvisos({ children }: { children: ReactNode }) {
       {children}
       <div
         role="status"
-        className="pointer-events-none fixed inset-x-4 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-20 flex justify-center lg:bottom-8 lg:left-64"
+        className="pointer-events-none fixed inset-x-4 top-[calc(3rem+env(safe-area-inset-top))] z-20 flex justify-center lg:top-auto lg:bottom-8 lg:left-64"
       >
         {aviso && (
           <p className="flex items-center gap-2 rounded-xl bg-texto px-5 py-3.5 font-semibold text-painel shadow-lg">

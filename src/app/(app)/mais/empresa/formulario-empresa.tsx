@@ -11,7 +11,7 @@ import {
 } from "@/lib/dados";
 import { focarPrimeiroErro } from "@/lib/formulario";
 import { anoDe, dataValida, hoje } from "@/lib/regras/datas";
-import { formatarReais, lerReais } from "@/lib/regras/dinheiro";
+import { formatarReais, formatarValor, lerReais } from "@/lib/regras/dinheiro";
 import { formatarDocumento } from "@/lib/regras/documentos";
 import { validarEmpresa, type ErrosEmpresa } from "@/lib/regras/empresa";
 import { calcularLimite } from "@/lib/regras/limite";
@@ -19,15 +19,11 @@ import { calcularLimite } from "@/lib/regras/limite";
 type ValoresTexto = { ano: number; limite: string; das: string };
 type Situacao = "parado" | "salvando" | "salvo" | "erro" | "revisar";
 
-/** "R$ 81.000,00" sem o "R$", que já aparece no nome do campo. */
-const semSimbolo = (centavos: number) =>
-  formatarReais(centavos).replace("R$ ", "");
-
 function prepararValores({ valores }: Configuracao): ValoresTexto[] {
   const textos = valores.map((v) => ({
     ano: v.ano,
-    limite: semSimbolo(v.limiteAnualCentavos),
-    das: semSimbolo(v.dasMensalCentavos),
+    limite: formatarValor(v.limiteAnualCentavos),
+    das: formatarValor(v.dasMensalCentavos),
   }));
   // Ano sem valor conferido aparece em branco, para a pessoa preencher.
   const anoAtual = anoDe(hoje());
@@ -87,7 +83,7 @@ export function FormularioEmpresa({ inicial }: { inicial: Configuracao }) {
     if (centavos === null) return;
     setValores((atual) =>
       atual.map((v) =>
-        v.ano === ano ? { ...v, [campo]: semSimbolo(centavos) } : v,
+        v.ano === ano ? { ...v, [campo]: formatarValor(centavos) } : v,
       ),
     );
   }

@@ -5,8 +5,14 @@ const formato = new Intl.NumberFormat("pt-BR", {
   currency: "BRL",
 });
 
+/** "R$ 86,05". O espaço é especial: não deixa o "R$" separar do número. */
 export function formatarReais(centavos: number): string {
-  return formato.format(centavos / 100).replace(/\u00a0/g, " ");
+  return formato.format(centavos / 100);
+}
+
+/** "86,05", para campos em que o "R$" já aparece no nome. */
+export function formatarValor(centavos: number): string {
+  return formatarReais(centavos).replace(/^R\$\s/, "");
 }
 
 /** Lê o que a pessoa digitou ("81.000,00", "R$ 86,05", "92.15").

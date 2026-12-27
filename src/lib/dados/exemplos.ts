@@ -77,6 +77,7 @@ export function criarMovimentoExemplo(ateData: string) {
       emitidas.push({
         id: `nota-${i * 2 + j + 1}`,
         numero: 0,
+        protocolo: `exemplo-${i * 2 + j + 1}`,
         data: `${prefixo}-${dia}`,
         clienteId: id,
         cliente,

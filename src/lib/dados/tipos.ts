@@ -33,7 +33,10 @@ export type SituacaoNota = "aguardando" | "autorizada" | "cancelada";
 
 export type NotaEmitida = {
   id: string;
-  numero: number;
+  /** Vazio até a nota ser autorizada. */
+  numero: number | null;
+  /** Código que o emissor devolve para consultar e cancelar. */
+  protocolo: string;
   data: string;
   /** Vazio quando o cliente foi excluído. */
   clienteId: string | null;
@@ -41,6 +44,8 @@ export type NotaEmitida = {
   descricao: string;
   valorCentavos: number;
   situacao: SituacaoNota;
+  /** Último envio por e-mail (simulado). */
+  envio?: { para: string; data: string };
 };
 
 export type NotaRecebida = {

@@ -15,7 +15,13 @@ import {
 import { formatarDocumento } from "@/lib/regras/documentos";
 
 /** Sem cliente, cadastra um novo. Com cliente, altera os dados dele. */
-export function FormularioCliente({ cliente }: { cliente?: Cliente }) {
+export function FormularioCliente({
+  cliente,
+  voltarParaEmissao = false,
+}: {
+  cliente?: Cliente;
+  voltarParaEmissao?: boolean;
+}) {
   const router = useRouter();
   const avisar = useAvisar();
   const formulario = useRef<HTMLFormElement>(null);
@@ -47,9 +53,11 @@ export function FormularioCliente({ cliente }: { cliente?: Cliente }) {
 
     setSituacao("salvando");
     try {
-      await salvarCliente(dados, cliente?.id);
+      const salvo = await salvarCliente(dados, cliente?.id);
       avisar(cliente ? "Cliente alterado" : "Cliente cadastrado");
-      router.push("/mais/clientes");
+      router.push(
+        voltarParaEmissao ? `/emitir?cliente=${salvo.id}` : "/mais/clientes",
+      );
     } catch (erro) {
       if (erro instanceof DocumentoRepetido) {
         mostrarErros({

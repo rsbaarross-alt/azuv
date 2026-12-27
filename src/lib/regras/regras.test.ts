@@ -6,7 +6,7 @@ import {
   valoresPorAno,
 } from "../dados/exemplos";
 import { dataValida, formatarData, hoje } from "./datas";
-import { formatarReais, lerReais } from "./dinheiro";
+import { formatarReais, formatarValor, lerReais } from "./dinheiro";
 import { cnpjValido, cpfValido, formatarDocumento } from "./documentos";
 import { validarEmpresa } from "./empresa";
 import { calcularFaturamento } from "./faturamento";
@@ -29,8 +29,9 @@ describe("dinheiro", () => {
   );
 
   it("mostra em reais", () => {
-    expect(formatarReais(8100000)).toBe("R$ 81.000,00");
-    expect(formatarReais(5)).toBe("R$ 0,05");
+    expect(formatarReais(8100000)).toBe("R$\u00a081.000,00");
+    expect(formatarReais(5)).toBe("R$\u00a00,05");
+    expect(formatarValor(8605)).toBe("86,05");
   });
 });
 
