@@ -4,6 +4,7 @@ import {
   IconeAvancar,
   IconeClientes,
   IconeEmpresa,
+  IconeVendas,
 } from "@/components/ui/icones";
 import { BotaoSair } from "./botao-sair";
 
@@ -15,6 +16,12 @@ const opcoes = [
     nome: "Clientes",
     descricao: "Cadastrar, editar e excluir",
     Icone: IconeClientes,
+  },
+  {
+    href: "/mais/vendas",
+    nome: "Vendas sem nota",
+    descricao: "Também contam no seu limite",
+    Icone: IconeVendas,
   },
   {
     href: "/mais/empresa",
@@ -47,7 +54,6 @@ export default function Pagina() {
           </li>
         ))}
       </ul>
-      <p className="text-secundario">Vendas sem nota chegam na Etapa 5.</p>
       <BotaoSair />
     </div>
   );

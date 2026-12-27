@@ -8,6 +8,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
+import { AvisoLimite } from "@/components/limite/aviso-limite";
 import { Botao } from "@/components/ui/botao";
 import { Campo, CampoLongo } from "@/components/ui/campo";
 import { MensagemErro } from "@/components/ui/mensagens";
@@ -17,7 +18,6 @@ import { formatarReais, formatarValor, lerReais } from "@/lib/regras/dinheiro";
 import { formatarDocumento } from "@/lib/regras/documentos";
 import { vaiUltrapassar } from "@/lib/regras/limite";
 import { DESCRICAO_MAXIMA, erroNaDescricao } from "@/lib/regras/nota";
-import { AvisoLimite } from "./aviso-limite";
 import { EscolherCliente } from "./escolher-cliente";
 
 const nomes = ["Cliente", "Serviço", "Valor", "Conferir"];
@@ -160,7 +160,11 @@ export function Passos({
             }}
             erro={erro}
           />
-          <AvisoLimite situacao={limite} valorCentavos={valorCentavos} />
+          <AvisoLimite
+            tipo="nota"
+            situacao={limite}
+            valorCentavos={valorCentavos}
+          />
         </>
       )}
 
@@ -182,7 +186,11 @@ export function Passos({
               </span>
             </Linha>
           </dl>
-          <AvisoLimite situacao={limite} valorCentavos={valorCentavos} />
+          <AvisoLimite
+            tipo="nota"
+            situacao={limite}
+            valorCentavos={valorCentavos}
+          />
           <p className="text-secundario">
             A emissão é simulada. Esta nota não tem valor fiscal.
           </p>

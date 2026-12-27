@@ -95,3 +95,8 @@ export const IconeBusca = (p: IconeProps) => (
     <path d="M16 16l4.500 4.500" />
   </Icone>
 );
+export const IconeVendas = (p: IconeProps) => (
+  <Icone {...p}>
+    <path d="M6 8h12l1 12H5zM9 8V7a3 3 0 0 1 6 0v1" />
+  </Icone>
+);

@@ -24,6 +24,15 @@ export function dataValida(data: string): boolean {
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(data);
 }
 
+/** "2026-03" ou "2026-03-16" vira "março de 2026". */
+export function formatarMes(data: string): string {
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "UTC",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${data.slice(0, 7)}-01T00:00:00Z`));
+}
+
 /** "2026-03-16" vira "16/03/2026". */
 export function formatarData(data: string): string {
   return data.split("-").reverse().join("/");

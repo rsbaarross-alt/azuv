@@ -1,7 +1,9 @@
 import { hoje } from "../regras/datas";
+import { listarDas } from "../regras/obrigacoes";
 import { gravar, ler } from "./armazenamento";
 import type {
   Cliente,
+  DasPago,
   Empresa,
   NotaEmitida,
   NotaRecebida,
@@ -121,6 +123,14 @@ export function criarMovimentoExemplo(ateData: string) {
   };
 }
 
+/** Tudo pago em dia, menos o último DAS vencido, para mostrar um atraso. */
+export function criarDasPagosExemplo(dia: string): DasPago[] {
+  return listarDas(empresaExemplo.dataAbertura, valoresPorAno, [], dia)
+    .filter((das) => das.situacao === "atrasado")
+    .slice(0, -1)
+    .map((das) => ({ competencia: das.competencia, pagoEm: das.vencimento }));
+}
+
 /** Grava os exemplos só na primeira vez, sem apagar o que a pessoa mudou. */
 export function garantirExemplos(): void {
   if (ler<boolean>("exemplos-criados")) return;
@@ -131,5 +141,6 @@ export function garantirExemplos(): void {
   gravar("notas-emitidas", emitidas);
   gravar("notas-recebidas", recebidas);
   gravar("vendas", vendas);
+  gravar("das-pagos", criarDasPagosExemplo(hoje()));
   gravar("exemplos-criados", true);
 }

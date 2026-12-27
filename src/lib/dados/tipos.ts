@@ -64,3 +64,8 @@ export type VendaSemNota = {
   descricao: string;
   valorCentavos: number;
 };
+
+/** Competência é o mês a que o DAS se refere: "AAAA-MM". */
+export type DasPago = { competencia: string; pagoEm: string };
+
+export type DeclaracaoEntregue = { ano: number; entregueEm: string };

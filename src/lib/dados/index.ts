@@ -22,6 +22,20 @@ export {
   obterNotaEmitida,
   obterNotaRecebida,
 } from "./notas";
+export {
+  desmarcarDasPago,
+  desmarcarDeclaracaoEntregue,
+  marcarDasPago,
+  marcarDeclaracaoEntregue,
+  obterObrigacoes,
+} from "./obrigacoes";
+export type { Obrigacoes } from "./obrigacoes";
 export { entrarNaDemonstracao, obterSessao, sair } from "./sessao";
 export type { Sessao } from "./sessao";
+export {
+  excluirVenda,
+  listarVendas,
+  obterVenda,
+  salvarVenda,
+} from "./vendas";
 export type * from "./tipos";
