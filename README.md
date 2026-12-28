@@ -19,6 +19,7 @@ Depois, abra http://localhost:3000.
 - `src/app`: telas
 - `src/components`: peças visuais (botões, menus, estados)
 - `src/servidor`: emissão e e-mail, que rodam só no servidor. Hoje são simulados
+- `src/servidor/das-de-teste.ts`: guia fictícia da demonstração oficial do Serpro. Só liga em versão de teste (Preview) com a variável `SERPRO_CHAVE_DEMONSTRACAO`, que recebe a chave publicada na documentação do Serpro, nunca no site público
 - `src/lib/tabelas`: cidades e códigos de serviço, copiados dos anexos oficiais da NFS-e (origem e versões em `src/lib/dados/tabelas.ts`)
 - `src/lib/regras`: contas e validações (dinheiro, CPF, CNPJ, limite), com testes em `npm test`
 - `src/lib/dados`: acesso aos dados. As telas só usam `@/lib/dados`, com funções assíncronas. Hoje os dados ficam no navegador; no futuro, no Supabase.

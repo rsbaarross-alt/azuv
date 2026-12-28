@@ -4,8 +4,10 @@ import {
   IconeAvancar,
   IconeClientes,
   IconeEmpresa,
+  IconeObrigacoes,
   IconeVendas,
 } from "@/components/ui/icones";
+import { dasDeTesteLigado } from "@/servidor/das-de-teste";
 import { BotaoSair } from "./botao-sair";
 
 export const metadata: Metadata = { title: "Mais" };
@@ -31,12 +33,20 @@ const opcoes = [
   },
 ];
 
+const dasDeTeste = {
+  href: "/mais/das-de-teste",
+  nome: "Testar DAS no Serpro",
+  descricao: "Só nesta versão de teste, com guia fictícia",
+  Icone: IconeObrigacoes,
+};
+
 export default function Pagina() {
+  const visiveis = dasDeTesteLigado() ? [...opcoes, dasDeTeste] : opcoes;
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-3xl">Mais</h1>
       <ul className="flex flex-col gap-3">
-        {opcoes.map(({ href, nome, descricao, Icone }) => (
+        {visiveis.map(({ href, nome, descricao, Icone }) => (
           <li key={href}>
             <Link
               href={href}
