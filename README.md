@@ -19,6 +19,7 @@ Depois, abra http://localhost:3000.
 - `src/app`: telas
 - `src/components`: peças visuais (botões, menus, estados)
 - `src/servidor`: emissão e e-mail, que rodam só no servidor. Hoje são simulados
+- `src/servidor/notaas.ts`: conferência de uma nota fictícia na Notaas, sem emitir. Só liga em versão de teste (Preview) com a variável `NOTAAS_API_KEY`, nunca no site público
 - `src/lib/tabelas`: cidades e códigos de serviço, copiados dos anexos oficiais da NFS-e (origem e versões em `src/lib/dados/tabelas.ts`)
 - `src/lib/regras`: contas e validações (dinheiro, CPF, CNPJ, limite), com testes em `npm test`
 - `src/lib/dados`: acesso aos dados. As telas só usam `@/lib/dados`, com funções assíncronas. Hoje os dados ficam no navegador; no futuro, no Supabase.

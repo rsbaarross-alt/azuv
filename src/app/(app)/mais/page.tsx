@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   IconeAvancar,
+  IconeCerto,
   IconeClientes,
   IconeEmpresa,
   IconeVendas,
 } from "@/components/ui/icones";
+import { conferenciaLigada } from "@/servidor/notaas";
 import { BotaoSair } from "./botao-sair";
 
 export const metadata: Metadata = { title: "Mais" };
@@ -31,12 +33,20 @@ const opcoes = [
   },
 ];
 
+const conferencia = {
+  href: "/mais/conferencia",
+  nome: "Conferir com a Notaas",
+  descricao: "Só nesta versão de teste, sem emitir",
+  Icone: IconeCerto,
+};
+
 export default function Pagina() {
+  const visiveis = conferenciaLigada() ? [...opcoes, conferencia] : opcoes;
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-3xl">Mais</h1>
       <ul className="flex flex-col gap-3">
-        {opcoes.map(({ href, nome, descricao, Icone }) => (
+        {visiveis.map(({ href, nome, descricao, Icone }) => (
           <li key={href}>
             <Link
               href={href}
