@@ -22,6 +22,8 @@ export function validarEmpresa(empresa: Empresa): ErrosEmpresa {
   if (!emailValido(empresa.email)) {
     erros.email = "E-mail inválido. Exemplo: nome@empresa.com.br";
   }
-  if (!empresa.cidade.trim()) erros.cidade = "Informe a cidade.";
+  if (!/^\d{7}$/.test(empresa.codigoMunicipio)) {
+    erros.codigoMunicipio = "Escolha a cidade na lista.";
+  }
   return erros;
 }

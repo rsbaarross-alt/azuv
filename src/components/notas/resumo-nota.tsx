@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
-import type { ParteDaNota, SituacaoNota } from "@/lib/dados";
+import type { ParteDaNota, Servico, SituacaoNota } from "@/lib/dados";
 import { formatarData } from "@/lib/regras/datas";
 import { formatarReais } from "@/lib/regras/dinheiro";
 import { formatarDocumento } from "@/lib/regras/documentos";
+import { formatarCodigoServico } from "@/lib/regras/nota";
 import { EtiquetaSituacao } from "./etiqueta-situacao";
 
 type Props = {
   nota: {
     numero: number | null;
     data: string;
+    servico?: Servico;
     descricao: string;
     valorCentavos: number;
     situacao: SituacaoNota;
@@ -26,7 +28,10 @@ export function ResumoNota({ nota, papel, parte }: Props) {
       </p>
       <dl className="mt-4 grid gap-4 border-t border-borda pt-4 sm:grid-cols-2">
         <Dado nome="Número">
-          {nota.numero ?? "Sai depois da autorização"}
+          {nota.numero ??
+            (nota.situacao === "recusada"
+              ? "Sem número"
+              : "Sai depois da autorização")}
         </Dado>
         <Dado nome="Data">{formatarData(nota.data)}</Dado>
         <Dado nome={papel}>
@@ -42,6 +47,11 @@ export function ResumoNota({ nota, papel, parte }: Props) {
         </Dado>
         <Dado nome="Serviço">
           <span className="whitespace-pre-line">{nota.descricao}</span>
+          {nota.servico && (
+            <span className="block font-normal text-secundario">
+              {formatarCodigoServico(nota.servico.codigo)}, {nota.servico.nome}
+            </span>
+          )}
         </Dado>
       </dl>
       <p className="mt-4 border-t border-borda pt-4 text-secundario">

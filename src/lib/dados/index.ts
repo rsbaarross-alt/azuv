@@ -17,6 +17,7 @@ export {
   cancelarNota,
   emitirNota,
   enviarNotaPorEmail,
+  excluirNotaRecusada,
   listarNotasEmitidas,
   listarNotasRecebidas,
   obterNotaEmitida,
@@ -33,6 +34,8 @@ export type { Obrigacoes } from "./obrigacoes";
 export { obterResumo } from "./resumo";
 export type { Resumo } from "./resumo";
 export { entrarNaDemonstracao, obterSessao, sair } from "./sessao";
+export { listarMunicipios, listarServicos } from "./tabelas";
+export type { Municipio } from "./tabelas";
 export {
   excluirVenda,
   listarVendas,

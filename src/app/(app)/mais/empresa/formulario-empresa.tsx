@@ -3,11 +3,13 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Botao } from "@/components/ui/botao";
 import { Campo } from "@/components/ui/campo";
+import { EscolherNaLista } from "@/components/ui/escolher-na-lista";
 import { IconeCerto } from "@/components/ui/icones";
 import {
   salvarConfiguracao,
   type Configuracao,
   type Empresa,
+  type Municipio,
 } from "@/lib/dados";
 import { focarPrimeiroErro } from "@/lib/formulario";
 import { anoDe, dataValida, hoje } from "@/lib/regras/datas";
@@ -54,7 +56,13 @@ function resumoDoLimite(texto: string, dataAbertura: string, ano: number) {
   return `Limite da sua empresa: ${valor}, proporcional a ${meses} de atividade no ano de abertura.`;
 }
 
-export function FormularioEmpresa({ inicial }: { inicial: Configuracao }) {
+export function FormularioEmpresa({
+  inicial,
+  municipios,
+}: {
+  inicial: Configuracao;
+  municipios: Municipio[];
+}) {
   const formulario = useRef<HTMLFormElement>(null);
   const [empresa, setEmpresa] = useState<Empresa>({
     ...inicial.empresa,
@@ -178,12 +186,18 @@ export function FormularioEmpresa({ inicial }: { inicial: Configuracao }) {
             erro={erros.email}
             autoComplete="off"
           />
-          <Campo
+          <EscolherNaLista
             rotulo="Cidade"
-            value={empresa.cidade}
-            onChange={(e) => mudar("cidade", e.target.value)}
-            erro={erros.cidade}
-            autoComplete="off"
+            itens={municipios}
+            escolhido={municipios.find(
+              ({ codigo }) => codigo === empresa.codigoMunicipio,
+            )}
+            aoEscolher={({ codigo, nome }) => {
+              mudar("codigoMunicipio", codigo);
+              mudar("cidade", nome);
+            }}
+            ajuda="Escreva o nome e toque na sua cidade."
+            erro={erros.codigoMunicipio}
           />
         </div>
       </fieldset>

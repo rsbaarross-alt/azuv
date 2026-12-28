@@ -24,3 +24,30 @@ export function combina(
   const numero = limparDocumento(busca);
   return numero !== "" && documento.includes(numero);
 }
+
+/** Itens que têm todas as palavras procuradas, em qualquer ordem.
+    Os que começam com o texto procurado vêm antes, do nome mais curto ao mais
+    longo, para "são paulo" achar primeiro a própria cidade. */
+export function procurar<T extends { nome: string; codigo: string }>(
+  itens: T[],
+  busca: string,
+): T[] {
+  const texto = normalizar(busca);
+  if (texto.length < 2) return [];
+  const palavras = texto.split(" ");
+  const numero = busca.replace(/\D/g, "");
+  const achados = itens
+    .map((item) => ({ item, nome: normalizar(item.nome) }))
+    .filter(
+      ({ item, nome }) =>
+        palavras.every((palavra) => nome.includes(palavra)) ||
+        (numero.length >= 2 && item.codigo.startsWith(numero)),
+    );
+  const comeca = ({ nome }: { nome: string }) => nome.startsWith(texto);
+  return [
+    ...achados
+      .filter(comeca)
+      .sort((a, b) => a.nome.length - b.nome.length),
+    ...achados.filter((achado) => !comeca(achado)),
+  ].map(({ item }) => item);
+}

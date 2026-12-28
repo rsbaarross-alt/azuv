@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useAvisar } from "@/components/layout/avisos";
 import { ResumoNota } from "@/components/notas/resumo-nota";
@@ -12,18 +13,27 @@ import {
   EstadoVazio,
 } from "@/components/ui/estados";
 import { MensagemAtencao } from "@/components/ui/mensagens";
-import { cancelarNota, obterNotaEmitida } from "@/lib/dados";
+import {
+  cancelarNota,
+  excluirNotaRecusada,
+  obterNotaEmitida,
+} from "@/lib/dados";
 import { formatarData } from "@/lib/regras/datas";
 import { useDados } from "@/lib/usar-dados";
 import { JanelaEmail } from "./janela-email";
 
 export function DetalheEmitida({ id }: { id: string }) {
+  const router = useRouter();
   const avisar = useAvisar();
   const buscar = useCallback(() => obterNotaEmitida(id), [id]);
   const consulta = useDados(buscar);
   const [enviando, setEnviando] = useState(false);
   const [cancelamento, setCancelamento] = useState<
     "fechado" | "aberto" | "cancelando" | "erro"
+  >("fechado");
+
+  const [exclusao, setExclusao] = useState<
+    "fechado" | "aberto" | "excluindo" | "erro"
   >("fechado");
 
   const { trocar } = consulta;
@@ -71,8 +81,33 @@ export function DetalheEmitida({ id }: { id: string }) {
     }
   }
 
+  async function excluir() {
+    setExclusao("excluindo");
+    try {
+      await excluirNotaRecusada(id);
+      avisar("Nota recusada excluída");
+      router.replace("/notas");
+    } catch {
+      setExclusao("erro");
+    }
+  }
+
   return (
     <>
+      {nota.situacao === "recusada" && (
+        <div role="alert" className="rounded-xl bg-erro-fundo p-4 text-erro">
+          <p className="font-semibold">Nota recusada</p>
+          {nota.recusa && (
+            <p className="mt-1">
+              {nota.recusa.motivo} Código {nota.recusa.codigo}.
+            </p>
+          )}
+          <p className="mt-1">
+            Ela não vale e não soma no faturamento. Confira os dados e emita de
+            novo. Este motivo é um exemplo da demonstração.
+          </p>
+        </div>
+      )}
       {nota.situacao === "aguardando" && (
         <MensagemAtencao>
           <p className="font-semibold">Aguardando autorização</p>
@@ -104,6 +139,32 @@ export function DetalheEmitida({ id }: { id: string }) {
             Cancelar nota
           </Botao>
         </div>
+      )}
+      {nota.situacao === "recusada" && (
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <LinkBotao href={`/emitir?corrigir=${nota.id}&passo=4`}>
+            Corrigir e emitir de novo
+          </LinkBotao>
+          <Botao variante="perigoLeve" onClick={() => setExclusao("aberto")}>
+            Excluir
+          </Botao>
+        </div>
+      )}
+      {exclusao !== "fechado" && (
+        <Confirmacao
+          titulo="Excluir a nota recusada?"
+          confirmar="Excluir"
+          ocupado={exclusao === "excluindo"}
+          erro={
+            exclusao === "erro"
+              ? "Não foi possível excluir. Tente de novo."
+              : undefined
+          }
+          aoConfirmar={excluir}
+          aoFechar={() => setExclusao("fechado")}
+        >
+          <p>O que você preencheu será apagado. Isso não pode ser desfeito.</p>
+        </Confirmacao>
       )}
       {enviando && (
         <JanelaEmail

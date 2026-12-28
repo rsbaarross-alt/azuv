@@ -2,7 +2,9 @@
 
 import { cnpjValido, cpfValido } from "@/lib/regras/documentos";
 import { emailValido } from "@/lib/regras/empresa";
-import { DESCRICAO_MAXIMA } from "@/lib/regras/nota";
+import { DESCRICAO_MAXIMA, erroNoServico } from "@/lib/regras/nota";
+import municipios from "@/lib/tabelas/municipios.json";
+import servicos from "@/lib/tabelas/servicos.json";
 import { carteiro, type EmailDeNota } from "./email";
 import { emissor, type PedidoDeNota } from "./emissor";
 
@@ -14,17 +16,34 @@ function exigir(condicao: boolean): asserts condicao {
   if (!condicao) throw new Error("Pedido inválido");
 }
 
+const codigosDeMunicipio = new Set(municipios.map(([codigo]) => codigo));
+const nomesDeServico = new Map(
+  servicos.map(([codigo, nome]) => [codigo, nome]),
+);
+
 const textoCurto = (valor: unknown) =>
   typeof valor === "string" && valor.length > 0 && valor.length <= 200;
 
 export async function pedirEmissao(pedido: PedidoDeNota) {
+  const { codigoMunicipio, codigoServico } = pedido;
+  exigir(codigosDeMunicipio.has(codigoMunicipio));
+  const nome = nomesDeServico.get(codigoServico);
+  exigir(nome !== undefined);
+  exigir(!erroNoServico({ codigo: codigoServico, nome }));
   const { documentoCliente, descricao, valorCentavos } = pedido;
   exigir(textoCurto(documentoCliente));
   exigir(cpfValido(documentoCliente) || cnpjValido(documentoCliente));
   exigir(typeof descricao === "string" && descricao.trim().length > 0);
   exigir(descricao.length <= DESCRICAO_MAXIMA);
   exigir(Number.isSafeInteger(valorCentavos) && valorCentavos > 0);
-  return emissor.emitir({ documentoCliente, descricao, valorCentavos });
+  return emissor.emitir({
+    codigoMunicipio,
+    codigoServico,
+    documentoCliente,
+    descricao,
+    valorCentavos,
+    simularRecusa: pedido.simularRecusa === true,
+  });
 }
 
 export async function consultarEmissao(protocolo: string) {

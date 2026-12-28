@@ -6,6 +6,7 @@ const situacoes: Record<SituacaoNota, { nome: string; cor: string }> = {
     cor: "bg-atencao-fundo text-atencao",
   },
   autorizada: { nome: "Autorizada", cor: "bg-suave text-marca-escuro" },
+  recusada: { nome: "Recusada", cor: "bg-erro-fundo text-erro" },
   cancelada: { nome: "Cancelada", cor: "bg-erro-fundo text-erro" },
 };
 

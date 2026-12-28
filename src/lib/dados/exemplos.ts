@@ -7,6 +7,7 @@ import type {
   Empresa,
   NotaEmitida,
   NotaRecebida,
+  Servico,
   ValoresDoAno,
   VendaSemNota,
 } from "./tipos";
@@ -21,6 +22,7 @@ export const empresaExemplo: Empresa = {
   dataAbertura: "2026-03-16",
   email: "contato@example.com",
   cidade: "São Paulo, SP",
+  codigoMunicipio: "3550308",
 };
 
 /* Limite: Lei Complementar 238/2026 (2027) e regra anterior (2026).
@@ -53,6 +55,11 @@ export const clientesExemplo: Cliente[] = [
   },
 ];
 
+const servicoExemplo: Servico = {
+  codigo: "230101",
+  nome: "Serviços de programação e comunicação visual e congêneres.",
+};
+
 const servicos: [descricao: string, valorCentavos: number][] = [
   ["Criação de cardápio", 2_350_00],
   ["Identidade visual", 3_900_00],
@@ -83,6 +90,7 @@ export function criarMovimentoExemplo(ateData: string) {
         data: `${prefixo}-${dia}`,
         clienteId: id,
         cliente,
+        servico: servicoExemplo,
         descricao,
         valorCentavos,
         situacao: i % 6 === 2 && j === 1 ? "cancelada" : "autorizada",

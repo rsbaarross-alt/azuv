@@ -2,12 +2,20 @@
 
 import { Botao } from "@/components/ui/botao";
 import { EstadoCarregando, EstadoErro } from "@/components/ui/estados";
-import { obterConfiguracao } from "@/lib/dados";
+import { listarMunicipios, obterConfiguracao } from "@/lib/dados";
 import { useDados } from "@/lib/usar-dados";
 import { FormularioEmpresa } from "./formulario-empresa";
 
+async function buscar() {
+  const [inicial, municipios] = await Promise.all([
+    obterConfiguracao(),
+    listarMunicipios(),
+  ]);
+  return { inicial, municipios };
+}
+
 export function TelaEmpresa() {
-  const consulta = useDados(obterConfiguracao);
+  const consulta = useDados(buscar);
 
   if (consulta.estado === "carregando") return <EstadoCarregando />;
   if (consulta.estado === "erro") {
@@ -20,5 +28,5 @@ export function TelaEmpresa() {
       </EstadoErro>
     );
   }
-  return <FormularioEmpresa inicial={consulta.dados} />;
+  return <FormularioEmpresa {...consulta.dados} />;
 }

@@ -31,7 +31,8 @@ export function CartoesNotas({ notas }: { notas: NotaDaLista[] }) {
               </span>
               <span
                 className={`shrink-0 font-titulo text-lg font-semibold ${
-                  nota.situacao === "cancelada"
+                  nota.situacao === "cancelada" ||
+                  nota.situacao === "recusada"
                     ? "text-secundario line-through"
                     : ""
                 }`}
