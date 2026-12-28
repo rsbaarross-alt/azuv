@@ -67,6 +67,14 @@ const servicos: [descricao: string, valorCentavos: number][] = [
   ["Folheto promocional", 1_250_00],
 ];
 
+/** Nota fictícia que vai no e-mail de teste. */
+export const notaDoEmail = {
+  cliente: clientesExemplo[0],
+  servico: servicoExemplo,
+  descricao: "Criação de cardápio",
+  valorCentavos: 100_00,
+};
+
 /** Cria notas e vendas de março de 2026 até hoje, para o exemplo ter
     movimento em qualquer dia em que a pessoa entrar. */
 export function criarMovimentoExemplo(ateData: string) {
